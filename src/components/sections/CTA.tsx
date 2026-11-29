@@ -87,12 +87,14 @@ function Field({
   type: string;
   placeholder: string;
 }) {
+  const id = label.toLowerCase().replace(/\s+/g, "-");
   return (
     <div>
-      <label className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-slate-400">
+      <label htmlFor={id} className="mb-1.5 block text-xs uppercase tracking-[0.16em] text-slate-400">
         {label}
       </label>
       <input
+        id={id}
         type={type}
         placeholder={placeholder}
         className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-3 text-sm text-slate-100 outline-none transition-colors placeholder:text-slate-600 focus:border-emerald-400/60"
