@@ -9,9 +9,11 @@ type Variant = "primary" | "ghost" | "outline";
 type Props = Omit<HTMLMotionProps<"button">, "ref" | "children"> & {
   variant?: Variant;
   withArrow?: boolean;
-  as?: "button" | "a";
-  href?: string;
   children?: React.ReactNode;
+  // TODO(audit): implement polymorphic <Button as="a" href="..."> rendering if
+  // anchor semantics are needed. Until then, `as` and `href` are omitted from
+  // the public API so they cannot inadvertently leak onto the <button> element
+  // as invalid HTML attributes.
 };
 
 const styles: Record<Variant, string> = {
