@@ -79,10 +79,10 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:gap-4"
         >
-          <Button variant="primary" withArrow className="group">
+          <Button href="#contact" variant="primary" withArrow className="group">
             Start your engagement
           </Button>
-          <Button variant="ghost">
+          <Button href="#dashboard" variant="ghost">
             <span className="inline-flex items-center gap-2">
               See live dashboard <ArrowRight size={16} />
             </span>
