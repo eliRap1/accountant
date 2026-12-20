@@ -9,7 +9,7 @@ type Variant = "primary" | "ghost" | "outline";
 type Props = Omit<HTMLMotionProps<"button">, "ref" | "children"> & {
   variant?: Variant;
   withArrow?: boolean;
-  as?: "button" | "a";
+  /** When set, renders an anchor instead of a button. */
   href?: string;
   children?: React.ReactNode;
 };
@@ -24,22 +24,43 @@ const styles: Record<Variant, string> = {
 };
 
 const Button = forwardRef<HTMLButtonElement, Props>(function Button(
-  { variant = "primary", withArrow, className = "", children, ...rest },
+  { variant = "primary", withArrow, className = "", children, href, ...rest },
   ref
 ) {
+  const classes = `inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium tracking-tight transition-colors will-change-transform ${styles[variant]} ${className}`;
+  const content = (
+    <>
+      <span>{children}</span>
+      {withArrow && (
+        <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+      )}
+    </>
+  );
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        whileHover={{ scale: 1.035, y: -1 }}
+        whileTap={{ scale: 0.97, y: 0 }}
+        transition={{ type: "spring", stiffness: 380, damping: 22 }}
+        className={classes}
+      >
+        {content}
+      </motion.a>
+    );
+  }
+
   return (
     <motion.button
       ref={ref}
       whileHover={{ scale: 1.035, y: -1 }}
       whileTap={{ scale: 0.97, y: 0 }}
       transition={{ type: "spring", stiffness: 380, damping: 22 }}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium tracking-tight transition-colors will-change-transform ${styles[variant]} ${className}`}
+      className={classes}
       {...rest}
     >
-      <span>{children}</span>
-      {withArrow && (
-        <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-      )}
+      {content}
     </motion.button>
   );
 });
